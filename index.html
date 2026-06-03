@@ -1,0 +1,1030 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ganesh Gowtham Dupati — AI Engineer</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=JetBrains+Mono:wght@300;400;500;700&family=Figtree:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#060608;
+  --bg2:#0C0C10;
+  --bg3:#12121A;
+  --surface:#16161E;
+  --surface2:#1E1E28;
+  --green:#00FF88;
+  --green-dim:#00CC6A;
+  --green-dark:#003D20;
+  --text:#E8E8F0;
+  --muted:#6E6E88;
+  --muted2:#4A4A60;
+  --border:#1E1E2A;
+  --border2:#2A2A3A;
+}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:'Figtree',sans-serif;
+  line-height:1.6;
+  overflow-x:hidden;
+}
+
+/* CUSTOM CURSOR — only on interactive elements */
+#cursor{
+  position:fixed;width:10px;height:10px;
+  background:var(--green);border-radius:50%;
+  pointer-events:none;z-index:9999;
+  transform:translate(-50%,-50%);
+  opacity:0;
+  transition:opacity 0.15s ease,width 0.2s ease,height 0.2s ease;
+  mix-blend-mode:screen;
+}
+#cursor-ring{
+  position:fixed;width:36px;height:36px;
+  border:1px solid rgba(0,255,136,0.35);
+  border-radius:50%;
+  pointer-events:none;z-index:9998;
+  transform:translate(-50%,-50%);
+  opacity:0;
+  transition:opacity 0.15s ease,width 0.25s ease,height 0.25s ease,border-color 0.2s;
+}
+.cursor-hover #cursor{opacity:1;width:12px;height:12px}
+.cursor-hover #cursor-ring{opacity:1;width:44px;height:44px;border-color:rgba(0,255,136,0.55)}
+
+a{color:inherit;text-decoration:none}
+
+/* ANIMATIONS */
+@keyframes fadeUp{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+@keyframes scanline{0%{transform:translateY(-100%)}100%{transform:translateY(100vh)}}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.5;transform:scale(0.92)}}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes glow{0%,100%{text-shadow:0 0 20px rgba(0,255,136,0.4)}50%{text-shadow:0 0 40px rgba(0,255,136,0.8),0 0 80px rgba(0,255,136,0.3)}}
+@keyframes lineGrow{from{width:0}to{width:100%}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes termSlide{from{opacity:0;transform:translateX(-10px)}to{opacity:1;transform:translateX(0)}}
+
+.reveal{opacity:0;transform:translateY(36px);transition:opacity 0.8s cubic-bezier(0.16,1,0.3,1),transform 0.8s cubic-bezier(0.16,1,0.3,1)}
+.reveal.on{opacity:1;transform:none}
+.d1{transition-delay:0.1s}.d2{transition-delay:0.2s}.d3{transition-delay:0.3s}.d4{transition-delay:0.4s}
+
+/* SCANLINE EFFECT */
+.scanline-wrap{position:fixed;inset:0;pointer-events:none;z-index:500;overflow:hidden;opacity:0.03}
+.scanline{position:absolute;left:0;right:0;height:2px;background:var(--green);animation:scanline 6s linear infinite}
+
+/* NAV */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:200;
+  padding:1.4rem 3rem;
+  display:flex;justify-content:space-between;align-items:center;
+  background:rgba(6,6,8,0.85);
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--border);
+  animation:fadeIn 0.4s ease both;
+}
+.nav-logo{
+  font-family:'JetBrains Mono',monospace;
+  font-size:0.78rem;
+  color:var(--green);
+  letter-spacing:0.06em;
+  display:flex;align-items:center;gap:0.6rem;
+}
+.nav-logo::before{
+  content:'';display:inline-block;
+  width:8px;height:8px;border-radius:50%;
+  background:var(--green);
+  animation:pulse 2s ease-in-out infinite;
+}
+.nav-right{display:flex;align-items:center;gap:2.5rem;position:absolute;left:50%;transform:translateX(-50%)}
+.nav-links{display:flex;gap:3rem}
+.nav-links a{
+  font-family:'JetBrains Mono',monospace;
+  font-size:0.85rem;letter-spacing:0.12em;
+  color:var(--text);
+  transition:color 0.2s;
+  text-transform:uppercase;
+}
+.nav-links a:hover{color:var(--green)}
+.nav-hire{
+  font-family:'JetBrains Mono',monospace;
+  font-size:0.72rem;letter-spacing:0.1em;
+  padding:0.5rem 1.2rem;
+  border:1px solid var(--green);
+  color:var(--green);
+  text-transform:uppercase;
+  transition:all 0.2s;
+}
+.nav-hire:hover{background:var(--green);color:var(--bg)}
+
+/* HAMBURGER */
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:none;z-index:300}
+.hamburger span{display:block;width:22px;height:1px;background:var(--text);transition:all 0.3s ease}
+.hamburger.open span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+.hamburger.open span:nth-child(2){opacity:0}
+.hamburger.open span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+.mobile-overlay{
+  position:fixed;inset:0;z-index:150;
+  background:var(--bg);
+  display:none;flex-direction:column;
+  justify-content:center;padding:3rem;
+  clip-path:inset(0 0 100% 0);
+  transition:clip-path 0.55s cubic-bezier(0.77,0,0.175,1);
+}
+.mobile-overlay.open{clip-path:inset(0)}
+.mobile-overlay a{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:4rem;letter-spacing:0.04em;
+  color:var(--text);
+  border-bottom:1px solid var(--border);
+  padding:0.6rem 0;
+  transition:color 0.2s;
+}
+.mobile-overlay a:hover{color:var(--green)}
+
+/* HERO */
+.hero{
+  min-height:100vh;
+  display:flex;flex-direction:column;
+  justify-content:center;
+  padding:8rem 3rem 4rem;
+  position:relative;
+  overflow:hidden;
+}
+/* BG grid */
+.hero::before{
+  content:'';
+  position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(0,255,136,0.03) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(0,255,136,0.03) 1px,transparent 1px);
+  background-size:60px 60px;
+  pointer-events:none;
+}
+/* radial vignette */
+.hero::after{
+  content:'';
+  position:absolute;inset:0;
+  background:radial-gradient(ellipse 80% 80% at 60% 40%, transparent 30%, var(--bg) 100%);
+  pointer-events:none;
+}
+.hero-inner{
+  max-width:1300px;margin:0 auto;width:100%;
+  position:relative;z-index:2;
+  display:grid;
+  grid-template-columns:1fr 480px;
+  gap:4rem;
+  align-items:center;
+}
+.hero-tag{
+  font-family:'JetBrains Mono',monospace;
+  font-size:0.72rem;letter-spacing:0.2em;
+  color:var(--green);text-transform:uppercase;
+  margin-bottom:1.5rem;
+  display:flex;align-items:center;gap:0.75rem;
+  animation:fadeUp 0.6s ease 0.1s both;
+}
+.hero-tag span{display:inline-block;width:32px;height:1px;background:var(--green)}
+.hero-name{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(5rem,12vw,11rem);
+  line-height:0.88;
+  letter-spacing:0.02em;
+  margin-bottom:1.5rem;
+  animation:fadeUp 0.7s ease 0.25s both;
+}
+.hero-name .accent{
+  color:var(--green);
+  animation:glow 3s ease-in-out infinite;
+}
+.hero-sub{
+  font-size:1rem;font-weight:300;
+  color:var(--muted);
+  max-width:520px;line-height:1.8;
+  margin-bottom:2.5rem;
+  animation:fadeUp 0.7s ease 0.4s both;
+}
+.hero-sub strong{color:var(--text);font-weight:500}
+.hero-btns{
+  display:flex;gap:1rem;flex-wrap:wrap;
+  animation:fadeUp 0.7s ease 0.55s both;
+  margin-bottom:3.5rem;
+}
+.btn-g{
+  display:inline-flex;align-items:center;gap:0.5rem;
+  padding:0.8rem 1.8rem;
+  background:var(--green);
+  color:var(--bg);
+  font-family:'JetBrains Mono',monospace;
+  font-size:0.75rem;font-weight:700;
+  letter-spacing:0.08em;text-transform:uppercase;
+  border:1px solid var(--green);
+  transition:all 0.2s;cursor:none;
+}
+.btn-g:hover{background:transparent;color:var(--green)}
+.btn-o{
+  display:inline-flex;align-items:center;gap:0.5rem;
+  padding:0.8rem 1.8rem;
+  background:transparent;
+  color:var(--text);
+  font-family:'JetBrains Mono',monospace;
+  font-size:0.75rem;font-weight:400;
+  letter-spacing:0.08em;text-transform:uppercase;
+  border:1px solid var(--border2);
+  transition:all 0.2s;cursor:none;
+}
+.btn-o:hover{border-color:var(--green);color:var(--green)}
+.hero-stats{
+  display:flex;gap:3rem;
+  animation:fadeUp 0.7s ease 0.7s both;
+}
+.stat{border-left:2px solid var(--green);padding-left:1rem}
+.stat-n{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:2.4rem;letter-spacing:0.04em;
+  color:var(--green);line-height:1;display:block;
+}
+.stat-l{
+  font-family:'JetBrains Mono',monospace;
+  font-size:0.62rem;letter-spacing:0.12em;
+  text-transform:uppercase;color:var(--muted);
+  display:block;margin-top:0.2rem;
+}
+
+/* TERMINAL */
+.term-wrap{
+  animation:fadeUp 0.8s ease 0.5s both;
+  position:relative;z-index:2;
+}
+.terminal{
+  background:var(--bg2);
+  border:1px solid var(--border2);
+  border-radius:4px;
+  overflow:hidden;
+  position:relative;
+}
+.terminal::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(0,255,136,0.02) 0%,transparent 100%);
+  pointer-events:none;
+}
+.t-bar{
+  background:var(--surface);
+  padding:0.7rem 1rem;
+  display:flex;align-items:center;gap:0.5rem;
+  border-bottom:1px solid var(--border2);
+}
+.t-dot{width:10px;height:10px;border-radius:50%}
+.t-dot-r{background:#FF5F57}.t-dot-y{background:#FEBC2E}.t-dot-g{background:#28C840}
+.t-title{
+  font-family:'JetBrains Mono',monospace;
+  font-size:0.68rem;color:var(--muted);
+  margin-left:0.5rem;letter-spacing:0.05em;
+}
+.t-live{
+  margin-left:auto;
+  font-family:'JetBrains Mono',monospace;
+  font-size:0.62rem;color:var(--green);
+  display:flex;align-items:center;gap:0.4rem;
+}
+.t-live::before{
+  content:'';width:6px;height:6px;border-radius:50%;
+  background:var(--green);
+  animation:pulse 1.5s ease-in-out infinite;
+}
+.t-body{
+  padding:1.25rem;
+  font-family:'JetBrains Mono',monospace;
+  font-size:0.74rem;line-height:1.9;
+  min-height:340px;
+}
+.t-line{
+  display:flex;gap:0.6rem;
+  opacity:0;transform:translateX(-8px);
+  transition:opacity 0.25s ease,transform 0.25s ease;
+}
+.t-line.show{opacity:1;transform:none}
+.t-ps{color:var(--green);flex-shrink:0}
+.t-cmd{color:var(--text)}
+.t-out{color:var(--muted);padding-left:1.1rem}
+.t-ok{color:var(--green)}
+.t-hi{color:#FFD600}
+.t-dim{color:var(--muted2)}
+.t-cursor{display:inline-block;width:7px;height:13px;background:var(--green);vertical-align:middle;animation:blink 1s step-end infinite}
+
+/* TICKER */
+.ticker{
+  background:var(--green);
+  padding:0.6rem 0;
+  overflow:hidden;white-space:nowrap;
+}
+.ticker-track{display:inline-block;animation:marquee 30s linear infinite}
+.t-item{
+  display:inline;
+  font-family:'JetBrains Mono',monospace;
+  font-size:0.7rem;letter-spacing:0.1em;
+  text-transform:uppercase;
+  color:var(--bg);font-weight:700;
+  margin-right:3rem;
+}
+.t-sep{color:rgba(0,0,0,0.3);margin-right:3rem}
+
+/* SECTION */
+.wrap{max-width:1300px;margin:0 auto;padding:6rem 3rem}
+.s-label{
+  font-family:'JetBrains Mono',monospace;
+  font-size:0.68rem;letter-spacing:0.2em;
+  text-transform:uppercase;color:var(--green);
+  display:flex;align-items:center;gap:0.75rem;
+  margin-bottom:1rem;
+}
+.s-label::after{content:'';flex:1;height:1px;background:var(--border2);max-width:100px}
+.s-title{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(2.8rem,5vw,5rem);
+  letter-spacing:0.03em;line-height:1;
+  margin-bottom:3.5rem;
+}
+.s-title .g{color:var(--green)}
+
+/* SKILLS */
+.skills-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:1px;
+  background:var(--border2);
+}
+.sk-card{
+  background:var(--surface);
+  padding:2rem;
+  transition:background 0.2s;
+  position:relative;
+  overflow:hidden;
+}
+.sk-card::before{
+  content:'';
+  position:absolute;left:0;top:0;bottom:0;
+  width:2px;background:var(--green);
+  transform:scaleY(0);transform-origin:bottom;
+  transition:transform 0.3s ease;
+}
+.sk-card:hover{background:var(--bg3)}
+.sk-card:hover::before{transform:scaleY(1)}
+.sk-cat{
+  font-family:'JetBrains Mono',monospace;
+  font-size:0.65rem;letter-spacing:0.15em;
+  text-transform:uppercase;color:var(--green);
+  margin-bottom:1rem;
+}
+.sk-items{
+  display:flex;flex-wrap:wrap;gap:0.4rem;
+}
+.sk-pill{
+  font-size:0.76rem;font-weight:400;
+  padding:0.25rem 0.7rem;
+  border:1px solid var(--border2);
+  color:var(--muted);
+  transition:all 0.15s;
+}
+.sk-pill:hover{border-color:var(--green);color:var(--green)}
+.sk-pill-hi{
+  font-size:0.76rem;font-weight:500;
+  padding:0.25rem 0.7rem;
+  border:1px solid var(--green);
+  color:var(--green);background:rgba(0,255,136,0.06);
+}
+
+/* EXPERIENCE */
+.exp-list{display:flex;flex-direction:column}
+.exp-item{
+  display:grid;
+  grid-template-columns:200px 1fr;
+  gap:3rem;
+  padding:3.5rem 0;
+  border-bottom:1px solid var(--border);
+  position:relative;
+}
+.exp-item::before{
+  content:'';
+  position:absolute;left:0;bottom:0;
+  height:1px;background:var(--green);
+  width:0;transition:width 0.5s ease;
+}
+.exp-item:hover::before{width:100%}
+.exp-item:first-child{padding-top:0}
+.exp-item:last-child{border-bottom:none}
+.exp-meta{}
+.exp-date{
+  font-family:'JetBrains Mono',monospace;
+  font-size:0.65rem;letter-spacing:0.1em;
+  text-transform:uppercase;color:var(--muted);
+  line-height:1.6;margin-bottom:1rem;
+}
+.exp-idx{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:4rem;color:var(--border2);
+  line-height:1;letter-spacing:0.04em;
+}
+.exp-role{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:2.2rem;letter-spacing:0.04em;
+  line-height:1;margin-bottom:0.4rem;
+}
+.exp-co{
+  font-family:'JetBrains Mono',monospace;
+  font-size:0.7rem;letter-spacing:0.1em;
+  text-transform:uppercase;color:var(--green);
+  margin-bottom:1.5rem;
+}
+.exp-ul{list-style:none;display:flex;flex-direction:column;gap:0.6rem}
+.exp-ul li{
+  font-size:0.88rem;color:var(--muted);
+  padding-left:1.4rem;position:relative;
+  line-height:1.65;font-weight:300;
+}
+.exp-ul li::before{
+  content:'//';position:absolute;left:0;
+  font-family:'JetBrains Mono',monospace;
+  font-size:0.6rem;color:var(--green);top:4px;
+}
+
+/* PROJECTS */
+.proj-featured{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  border:1px solid var(--border2);
+  margin-bottom:2rem;
+  position:relative;
+  overflow:hidden;
+  transition:border-color 0.3s;
+}
+.proj-featured:hover{border-color:var(--green)}
+.proj-featured::after{
+  content:'';
+  position:absolute;top:0;left:0;right:0;
+  height:2px;background:linear-gradient(90deg,var(--green),rgba(0,255,136,0));
+}
+.pf-left{
+  padding:3rem;
+  border-right:1px solid var(--border2);
+  background:var(--bg2);
+}
+.pf-right{
+  padding:3rem;
+  background:var(--bg3);
+  display:flex;flex-direction:column;gap:1.25rem;
+}
+.pf-badge{
+  display:inline-flex;align-items:center;gap:0.4rem;
+  font-family:'JetBrains Mono',monospace;
+  font-size:0.62rem;letter-spacing:0.14em;
+  text-transform:uppercase;
+  color:var(--bg);background:var(--green);
+  padding:0.22rem 0.7rem;
+  margin-bottom:1rem;
+}
+.pf-name{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:4.5rem;letter-spacing:0.04em;
+  line-height:0.9;color:var(--text);
+  margin-bottom:1rem;
+}
+.pf-name span{color:var(--green)}
+.pf-desc{
+  font-size:0.88rem;color:var(--muted);
+  line-height:1.75;font-weight:300;
+  margin-bottom:1.75rem;
+}
+.pf-stack{display:flex;flex-wrap:wrap;gap:0.4rem}
+.pf-tag{
+  font-family:'JetBrains Mono',monospace;
+  font-size:0.62rem;letter-spacing:0.06em;
+  padding:0.22rem 0.6rem;
+  border:1px solid var(--border2);
+  color:var(--muted2);
+  transition:all 0.15s;
+}
+.pf-tag:hover{border-color:var(--green);color:var(--green)}
+.pf-tag-g{
+  font-family:'JetBrains Mono',monospace;
+  font-size:0.62rem;letter-spacing:0.06em;
+  padding:0.22rem 0.6rem;
+  border:1px solid var(--green);
+  color:var(--green);
+  background:rgba(0,255,136,0.06);
+}
+.hl{
+  border:1px solid var(--border2);
+  border-left:2px solid var(--green);
+  padding:1rem 1.25rem;
+  background:var(--bg2);
+  transition:border-color 0.2s;
+}
+.hl:hover{border-color:var(--green)}
+.hl-k{
+  font-family:'JetBrains Mono',monospace;
+  font-size:0.6rem;letter-spacing:0.14em;
+  text-transform:uppercase;color:var(--green);
+  margin-bottom:0.35rem;
+}
+.hl-v{
+  font-size:0.82rem;color:var(--muted);
+  line-height:1.55;font-weight:300;
+}
+.proj-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:1px;background:var(--border);
+}
+.pg-card{
+  background:var(--bg2);padding:2rem;
+  transition:background 0.2s;
+  position:relative;overflow:hidden;
+}
+.pg-card::before{
+  content:'';position:absolute;
+  bottom:0;left:0;right:0;height:1px;
+  background:var(--green);transform:scaleX(0);
+  transition:transform 0.3s ease;
+}
+.pg-card:hover{background:var(--bg3)}
+.pg-card:hover::before{transform:scaleX(1)}
+.pg-idx{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:3.5rem;color:var(--border2);
+  line-height:1;margin-bottom:0.75rem;
+}
+.pg-title{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:1.5rem;letter-spacing:0.04em;
+  margin-bottom:0.5rem;
+}
+.pg-desc{
+  font-size:0.82rem;color:var(--muted);
+  line-height:1.65;font-weight:300;margin-bottom:1.25rem;
+}
+.pg-tags{display:flex;flex-wrap:wrap;gap:0.35rem}
+.ptag{
+  font-family:'JetBrains Mono',monospace;
+  font-size:0.6rem;letter-spacing:0.06em;
+  padding:0.18rem 0.5rem;
+  border:1px solid var(--border2);
+  color:var(--muted2);
+}
+
+/* CONTACT */
+.contact-wrap{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:6rem;align-items:start;
+}
+.contact-big{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(3.5rem,6vw,6.5rem);
+  line-height:0.9;letter-spacing:0.02em;
+  margin-bottom:1.5rem;
+}
+.contact-big .g{color:var(--green)}
+.contact-sub{
+  font-size:0.95rem;color:var(--muted);
+  line-height:1.8;font-weight:300;margin-bottom:2.5rem;
+}
+.contact-links{display:flex;flex-direction:column;gap:0}
+.c-row{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:1.1rem 0;
+  border-bottom:1px solid var(--border);
+  transition:border-color 0.2s;
+}
+.c-row:first-child{border-top:1px solid var(--border)}
+.c-row:hover{border-color:var(--green)}
+.c-k{
+  font-family:'JetBrains Mono',monospace;
+  font-size:0.65rem;letter-spacing:0.15em;
+  text-transform:uppercase;color:var(--muted);
+}
+.c-v{
+  font-size:0.88rem;font-weight:500;color:var(--text);
+  transition:color 0.2s;
+}
+.c-row:hover .c-v{color:var(--green)}
+.c-arrow{color:var(--muted);transition:color 0.2s,transform 0.2s}
+.c-row:hover .c-arrow{color:var(--green);transform:translateX(4px)}
+
+/* FOOTER */
+footer{
+  border-top:1px solid var(--border);
+  padding:2rem 3rem;
+  display:flex;justify-content:space-between;align-items:center;
+  max-width:100%;
+}
+.f-l{
+  font-family:'JetBrains Mono',monospace;
+  font-size:0.65rem;letter-spacing:0.1em;
+  color:var(--muted2);
+}
+.f-r{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:1rem;letter-spacing:0.08em;
+  color:var(--border2);
+}
+
+/* RESPONSIVE */
+@media(max-width:960px){
+  nav{padding:1rem 1.5rem}
+  .nav-links,.nav-hire{display:none}
+  .hamburger{display:flex}
+  .mobile-overlay{display:flex}
+  .hero{padding:7rem 1.5rem 3rem}
+  .hero-inner{grid-template-columns:1fr;gap:2.5rem}
+  .wrap{padding:4rem 1.5rem}
+  .exp-item{grid-template-columns:1fr;gap:0.5rem}
+  .exp-idx{display:none}
+  .skills-grid{grid-template-columns:repeat(2,1fr)}
+  .proj-featured{grid-template-columns:1fr}
+  .pf-left{border-right:none;border-bottom:1px solid var(--border2)}
+  .pf-name{font-size:3rem}
+  .contact-wrap{grid-template-columns:1fr;gap:3rem}
+  footer{flex-direction:column;gap:0.75rem;text-align:center;padding:2rem 1.5rem}
+}
+</style>
+</head>
+<body>
+
+<!-- CURSOR -->
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<!-- SCANLINE -->
+<div class="scanline-wrap"><div class="scanline"></div></div>
+
+<!-- MOBILE MENU -->
+<div class="mobile-overlay" id="mob">
+  <a href="#about" onclick="closeMob()">About</a>
+  <a href="#skills" onclick="closeMob()">Skills</a>
+  <a href="#experience" onclick="closeMob()">Work</a>
+  <a href="#projects" onclick="closeMob()">Projects</a>
+  <a href="#contact" onclick="closeMob()">Contact</a>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Ganesh Gowtham · GenAI Engineer</div>
+  <div class="nav-right">
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#skills">Stack</a>
+      <a href="#experience">Work</a>
+      <a href="#projects">Projects</a>
+    </div>
+    <div class="hamburger" id="hbg" onclick="toggleMob()">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="about">
+  <div class="hero-inner">
+    <div>
+      <div class="hero-tag"><span></span>GenAI Engineer</div>
+      <h1 class="hero-name">
+        GANESH<br>
+        <span class="accent">GOWTHAM</span><br>
+        DUPATI
+      </h1>
+      <p class="hero-sub">
+        Building <strong>production-grade LLM pipelines</strong>, multi-agent systems & video automation tools.
+        Creator of <strong>ClipForge</strong> — a Gemini-powered clip engine for long-form Telugu content.
+      </p>
+      <div class="hero-stats">
+        <div class="stat"><span class="stat-n">2+</span><span class="stat-l">Years in AI/ML</span></div>
+        <div class="stat"><span class="stat-n">5+</span><span class="stat-l">Projects Shipped</span></div>
+    </div>
+    </div>
+
+    <!-- TERMINAL -->
+    <div class="term-wrap">
+      <div class="terminal">
+        <div class="t-bar">
+          <div class="t-dot t-dot-r"></div>
+          <div class="t-dot t-dot-y"></div>
+          <div class="t-dot t-dot-g"></div>
+          <span class="t-title">clipforge — run log</span>
+          <span class="t-live">LIVE</span>
+        </div>
+        <div class="t-body" id="tb">
+          <div class="t-line" id="tl0"><span class="t-ps">❯</span><span class="t-cmd">clipforge run video.mp4 --lang te</span></div>
+          <div class="t-line" id="tl1"><span class="t-out t-dim">Initializing ClipForge pipeline...</span></div>
+          <div class="t-line" id="tl2"><span class="t-out"><span class="t-ok">✓</span> Audio extracted via ffmpeg</span></div>
+          <div class="t-line" id="tl3"><span class="t-out"><span class="t-ok">✓</span> Sarvam Saaras v3 — done</span></div>
+          <div class="t-line" id="tl4"><span class="t-out"><span class="t-ok">✓</span> CTC forced alignment — 20ms</span></div>
+          <div class="t-line" id="tl5"><span class="t-out"><span class="t-ok">✓</span> Gemini context cache created</span></div>
+          <div class="t-line" id="tl6"><span class="t-out t-dim">Running 4-agent pipeline...</span></div>
+          <div class="t-line" id="tl7"><span class="t-out"><span class="t-ok">✓</span> Agent 1: transcript analysis</span></div>
+          <div class="t-line" id="tl8"><span class="t-out"><span class="t-ok">✓</span> Agent 2: viral scoring</span></div>
+          <div class="t-line" id="tl9"><span class="t-out"><span class="t-ok">✓</span> Agent 3: clip selection — 4 clips</span></div>
+          <div class="t-line" id="tl10"><span class="t-out"><span class="t-ok">✓</span> Agent 4: quality validation</span></div>
+          <div class="t-line" id="tl11"><span class="t-out t-hi">→ clip_01.mp4  [38s]  score: 9.4 ★</span></div>
+          <div class="t-line" id="tl12"><span class="t-out t-hi">→ clip_02.mp4  [52s]  score: 8.9</span></div>
+          <div class="t-line" id="tl13"><span class="t-out t-hi">→ clip_03.mp4  [44s]  score: 8.6</span></div>
+          <div class="t-line" id="tl14"><span class="t-out t-hi">→ clip_04.mp4  [61s]  score: 8.1</span></div>
+          <div class="t-line" id="tl15"><span class="t-out"><span class="t-ok">✓</span> Done in 42.3s</span></div>
+          <div class="t-line" id="tl16"><span class="t-ps">❯</span><span class="t-cursor"></span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-track">
+    <span class="t-item">GenAI Engineer</span><span class="t-sep">◆</span>
+    <span class="t-item">ClipForge — Gemini Multi-Agent Pipeline</span><span class="t-sep">◆</span>
+    <span class="t-item">Telugu · Tenglish NLP</span><span class="t-sep">◆</span>
+    <span class="t-item">RAG · Fine-Tuning · Agents</span><span class="t-sep">◆</span>
+    <span class="t-item">Hyderabad, India</span><span class="t-sep">◆</span>
+    <span class="t-item">Open to Work</span><span class="t-sep">◆</span>
+    <span class="t-item">GenAI Engineer</span><span class="t-sep">◆</span>
+    <span class="t-item">ClipForge — Gemini Multi-Agent Pipeline</span><span class="t-sep">◆</span>
+    <span class="t-item">Telugu · Tenglish NLP</span><span class="t-sep">◆</span>
+    <span class="t-item">RAG · Fine-Tuning · Agents</span><span class="t-sep">◆</span>
+    <span class="t-item">Hyderabad, India</span><span class="t-sep">◆</span>
+    <span class="t-item">Open to Work</span><span class="t-sep">◆</span>
+  </div>
+</div>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="wrap">
+    <div class="s-label reveal">02 / Skills</div>
+    <h2 class="s-title reveal d1">Tech <span class="g">Stack</span></h2>
+    <div class="skills-grid reveal d2">
+      <div class="sk-card">
+        <div class="sk-cat">LLMs & GenAI</div>
+        <div class="sk-items">
+          <span class="sk-pill-hi">Gemini SDK</span>
+          <span class="sk-pill">GPT-4o</span>
+          <span class="sk-pill">Llama 2/3</span>
+          <span class="sk-pill">Prompt Eng.</span>
+          <span class="sk-pill">LoRA / QLoRA</span>
+          <span class="sk-pill">Hugging Face</span>
+        </div>
+      </div>
+      <div class="sk-card">
+        <div class="sk-cat">Agents & RAG</div>
+        <div class="sk-items">
+          <span class="sk-pill-hi">Multi-Agent</span>
+          <span class="sk-pill">LangChain</span>
+          <span class="sk-pill">RAG Pipelines</span>
+          <span class="sk-pill">ChromaDB</span>
+          <span class="sk-pill">FAISS</span>
+        </div>
+      </div>
+      <div class="sk-card">
+        <div class="sk-cat">Video & Audio</div>
+        <div class="sk-items">
+          <span class="sk-pill-hi">Sarvam Saaras v3</span>
+          <span class="sk-pill">CTC Alignment</span>
+          <span class="sk-pill">ffmpeg</span>
+          <span class="sk-pill">OpenCV</span>
+          <span class="sk-pill">librosa</span>
+        </div>
+      </div>
+      <div class="sk-card">
+        <div class="sk-cat">Automation</div>
+        <div class="sk-items">
+          <span class="sk-pill">n8n</span>
+          <span class="sk-pill">WhatsApp Bot</span>
+          <span class="sk-pill">Workflow Design</span>
+        </div>
+      </div>
+      <div class="sk-card">
+        <div class="sk-cat">ML / Deep Learning</div>
+        <div class="sk-items">
+          <span class="sk-pill">PyTorch</span>
+          <span class="sk-pill">TensorFlow</span>
+          <span class="sk-pill">scikit-learn</span>
+        </div>
+      </div>
+      <div class="sk-card">
+        <div class="sk-cat">Tooling</div>
+        <div class="sk-items">
+          <span class="sk-pill">Python</span>
+          <span class="sk-pill">SQL</span>
+          <span class="sk-pill">Streamlit</span>
+          <span class="sk-pill">Gradio</span>
+          <span class="sk-pill">VS Code</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience" style="background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border)">
+  <div class="wrap">
+    <div class="s-label reveal">03 / Experience</div>
+    <h2 class="s-title reveal d1">Work <span class="g">History</span></h2>
+    <div class="exp-list">
+      <div class="exp-item reveal d1">
+        <div class="exp-meta">
+          <div class="exp-date">SEP 2024<br>— PRESENT</div>
+          <div class="exp-idx">01</div>
+        </div>
+        <div>
+          <div class="exp-role">GenAI Engineer</div>
+          <div class="exp-co">Orcalex Technologies</div>
+          <ul class="exp-ul">
+            <li>Built hybrid search RAG pipeline — dense vector search (ChromaDB/FAISS) + sparse BM25 retrieval</li>
+            <li>Developed RAG system for English textbook content to automate exam answer correction</li>
+            <li>Fine-tuned Llama using LoRA on domain-specific data to improve response quality</li>
+          </ul>
+        </div>
+      </div>
+      <div class="exp-item reveal d2">
+        <div class="exp-meta">
+          <div class="exp-date">JAN 2026<br>— PRESENT</div>
+          <div class="exp-idx">02</div>
+        </div>
+        <div>
+          <div class="exp-role">AI / Video Engineer</div>
+          <div class="exp-co">ClipForge — Personal Project</div>
+          <ul class="exp-ul">
+            <li>Two-stage LLM pipeline processing long-form Telugu/code-mixed video with Gemini context caching</li>
+            <li>Multi-agent architecture: transcript analysis → viral scoring → clip selection → quality validation</li>
+            <li>Sarvam Saaras v3 + CTC forced alignment (MMS 300M) — ~20ms word-level timestamp accuracy</li>
+          </ul>
+        </div>
+      </div>
+      <div class="exp-item reveal d3">
+        <div class="exp-meta">
+          <div class="exp-date">APR 2024<br>— JUL 2024</div>
+          <div class="exp-idx">03</div>
+        </div>
+        <div>
+          <div class="exp-role">AI Engineer Intern</div>
+          <div class="exp-co">Drighna Technology</div>
+          <ul class="exp-ul">
+            <li>RAG-powered chatbot generating lesson plans, MCQs, QnAs from user-uploaded PDFs</li>
+            <li>Migrated Llama2 → GPT-3.5/4, cutting inference time 95% (400s → 3–5s)</li>
+            <li>Fine-tuned Llama2 with LoRA — memory −30%, training −40%, inference −50%</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="wrap">
+    <div class="s-label reveal">04 / Projects</div>
+    <h2 class="s-title reveal d1">Things I've <span class="g">Built</span></h2>
+
+    <div class="proj-featured reveal d2">
+      <div class="pf-left">
+        <div class="pf-badge">★ Flagship Project</div>
+        <div class="pf-name">CLIP<span>FORGE</span></div>
+        <p class="pf-desc">A production-grade AI pipeline that processes long-form Telugu/code-mixed YouTube videos and automatically selects the best short viral clips — using a two-stage LLM system with Gemini context caching, multi-agent architecture, and millisecond-accurate transcription.</p>
+        <div class="pf-stack">
+          <span class="pf-tag-g">Gemini SDK</span>
+          <span class="pf-tag-g">Multi-Agent</span>
+          <span class="pf-tag">Python</span>
+          <span class="pf-tag">Sarvam Saaras v3</span>
+          <span class="pf-tag">CTC Alignment</span>
+          <span class="pf-tag">OpenCV</span>
+          <span class="pf-tag">librosa</span>
+          <span class="pf-tag">ffmpeg</span>
+        </div>
+      </div>
+      <div class="pf-right">
+        <div class="hl">
+          <div class="hl-k">Architecture</div>
+          <div class="hl-v">4 specialized agents — transcript analysis, viral scoring, clip selection, quality validation — sharing a single Gemini context cache</div>
+        </div>
+        <div class="hl">
+          <div class="hl-k">Transcription</div>
+          <div class="hl-v">Sarvam Saaras v3 + CTC forced alignment (MMS 300M) for ~20ms word-level accuracy on Tenglish content</div>
+        </div>
+        <div class="hl">
+          <div class="hl-k">Outcome</div>
+          <div class="hl-v">Eliminates sponsored segments, enforces clip length limits, makes real editorial decisions on long-form video</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="proj-grid reveal d3">
+      <div class="pg-card">
+        <div class="pg-idx">02</div>
+        <div class="pg-title">AI Meeting Summarizer</div>
+        <p class="pg-desc">Agentic pipeline that transcribes meetings, extracts action items via LLM, and delivers summaries to WhatsApp/email via n8n.</p>
+        <div class="pg-tags">
+          <span class="ptag">Sarvam Saaras</span><span class="ptag">LangChain</span><span class="ptag">n8n</span><span class="ptag">Agents</span>
+        </div>
+      </div>
+      <div class="pg-card">
+        <div class="pg-idx">03</div>
+        <div class="pg-title">Voice AI Agent</div>
+        <p class="pg-desc">Real-time Telugu/English codemix voice agent — STT → LLM intent → TTS response, end-to-end.</p>
+        <div class="pg-tags">
+          <span class="ptag">Sarvam STT</span><span class="ptag">LLM</span><span class="ptag">TTS</span><span class="ptag">Codemix</span>
+        </div>
+      </div>
+      <div class="pg-card">
+        <div class="pg-idx">04</div>
+        <div class="pg-title">Agentic Research Assistant</div>
+        <p class="pg-desc">Multi-agent system that searches, reads across sources, and delivers cited answers to complex queries.</p>
+        <div class="pg-tags">
+          <span class="ptag">LangChain</span><span class="ptag">Multi-Agent</span><span class="ptag">GPT-4o</span>
+        </div>
+      </div>
+      <div class="pg-card">
+        <div class="pg-idx">05</div>
+        <div class="pg-title">YouTube Channel Analyzer</div>
+        <p class="pg-desc">Analyzes YouTube channel transcripts using Gemini to surface content patterns and top-performing topics.</p>
+        <div class="pg-tags">
+          <span class="ptag">Gemini SDK</span><span class="ptag">YouTube API</span><span class="ptag">Python</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" style="background:var(--bg2);border-top:1px solid var(--border)">
+  <div class="wrap">
+    <div class="contact-wrap">
+      <div class="reveal">
+        <div class="s-label" style="margin-bottom:1.5rem">05 / Contact</div>
+        <h2 class="contact-big">LET'S<br>BUILD<br><span class="g">TOGETHER.</span></h2>
+        <p class="contact-sub">Open to GenAI/AI engineering roles, freelance projects, and collabs — especially anything involving agents, video pipelines, or Telugu language AI.</p>
+        <a href="mailto:gowthamdupati28@gmail.com" class="btn-g">Send an email ↗</a>
+      </div>
+      <div class="contact-links reveal d2">
+        <a href="mailto:gowthamdupati28@gmail.com" class="c-row">
+          <span class="c-k">Email</span>
+          <span class="c-v">gowthamdupati28@gmail.com</span>
+          <span class="c-arrow">→</span>
+        </a>
+        <a href="https://github.com/gowtham2891" target="_blank" class="c-row">
+          <span class="c-k">GitHub</span>
+          <span class="c-v">github.com/gowtham2891</span>
+          <span class="c-arrow">→</span>
+        </a>
+        <a href="tel:+918919217679" class="c-row">
+          <span class="c-k">Phone</span>
+          <span class="c-v">+91 89192 17679</span>
+          <span class="c-arrow">→</span>
+        </a>
+        <div class="c-row">
+          <span class="c-k">Location</span>
+          <span class="c-v">Hyderabad, India</span>
+          <span class="c-arrow">—</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span class="f-l">© 2026 Ganesh Gowtham Dupati · Built with intent</span>
+  <span class="f-r">GenAI Engineer</span>
+</footer>
+
+<script>
+/* CURSOR */
+const cur=document.getElementById('cursor');
+const ring=document.getElementById('cursor-ring');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px'});
+function animRing(){rx+=(mx-rx)*0.12;ry+=(my-ry)*0.12;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(animRing)}
+animRing();
+document.querySelectorAll('a,button,.hamburger,.sk-card,.pg-card,.proj-featured,.hl,.c-row').forEach(el=>{
+  el.addEventListener('mouseenter',()=>document.body.classList.add('cursor-hover'));
+  el.addEventListener('mouseleave',()=>document.body.classList.remove('cursor-hover'));
+});
+
+/* MOBILE MENU */
+let mob=false;
+function toggleMob(){mob=!mob;document.getElementById('mob').classList.toggle('open',mob);document.getElementById('hbg').classList.toggle('open',mob);document.body.style.overflow=mob?'hidden':'';}
+function closeMob(){mob=false;document.getElementById('mob').classList.remove('open');document.getElementById('hbg').classList.remove('open');document.body.style.overflow='';}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMob()});
+
+/* SCROLL REVEAL */
+const obs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('on')})},{threshold:0.1});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+
+/* TERMINAL */
+const tls=['tl0','tl1','tl2','tl3','tl4','tl5','tl6','tl7','tl8','tl9','tl10','tl11','tl12','tl13','tl14','tl15','tl16'];
+const tds=[200,600,1000,1500,2100,2700,3100,3500,4100,4700,5300,5800,6200,6600,7000,7500,8000];
+function runTerm(){tls.forEach((id,i)=>setTimeout(()=>{const el=document.getElementById(id);if(el)el.classList.add('show')},tds[i]))}
+function resetTerm(){tls.forEach(id=>{const el=document.getElementById(id);if(el)el.classList.remove('show')});setTimeout(runTerm,500)}
+runTerm();
+setInterval(resetTerm,13000);
+</script>
+</body>
+</html>
