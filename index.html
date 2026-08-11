@@ -552,11 +552,6 @@ nav{
 }
 .pg-card:hover{background:var(--bg3)}
 .pg-card:hover::before{transform:scaleX(1)}
-.pg-idx{
-  font-family:'JetBrains Mono',monospace;
-  font-size:0.66rem;color:var(--verify);letter-spacing:0.08em;
-  line-height:1;margin-bottom:0.75rem;
-}
 .pg-title{
   font-family:'Syne',sans-serif;
   font-size:1.15rem;letter-spacing:0.04em;
@@ -576,6 +571,8 @@ nav{
   transition:border-color 0.2s;
 }
 .pg-link:hover{border-color:var(--signal)}
+.pg-link-live{color:var(--verify);font-weight:700}
+.pg-link-live:hover{border-color:var(--verify)}
 
 /* CREDENTIALS */
 #credentials{border-top:1px solid var(--border)}
@@ -782,13 +779,13 @@ footer{
     <span class="t-item">Telugu · Tenglish NLP</span><span class="t-sep">◆</span>
     <span class="t-item">RAG · Fine-Tuning · Agents</span><span class="t-sep">◆</span>
     <span class="t-item">Hyderabad, India</span><span class="t-sep">◆</span>
-    <span class="t-item">Open to Work</span><span class="t-sep">◆</span>
+    <span class="t-item">4 Live AI Demos</span><span class="t-sep">◆</span>
     <span class="t-item">GenAI Engineer</span><span class="t-sep">◆</span>
     <span class="t-item">Shotvi — Agentic Video Clipping SaaS</span><span class="t-sep">◆</span>
     <span class="t-item">Telugu · Tenglish NLP</span><span class="t-sep">◆</span>
     <span class="t-item">RAG · Fine-Tuning · Agents</span><span class="t-sep">◆</span>
     <span class="t-item">Hyderabad, India</span><span class="t-sep">◆</span>
-    <span class="t-item">Open to Work</span><span class="t-sep">◆</span>
+    <span class="t-item">4 Live AI Demos</span><span class="t-sep">◆</span>
   </div>
 </div>
 
@@ -969,46 +966,46 @@ footer{
 
     <div class="proj-grid reveal d3">
       <div class="pg-card">
-        <div class="pg-idx">146 tests</div>
         <div class="pg-title">AI Meeting Summarizer</div>
         <p class="pg-desc">Transcribes a recording, extracts decisions and action items with owners and due dates, and delivers the summary to WhatsApp, email or disk. A failed channel never loses a summary that already succeeded.</p>
         <div class="pg-tags">
           <span class="ptag">Sarvam Saaras</span><span class="ptag">LangChain</span><span class="ptag">Twilio</span><span class="ptag">Agents</span>
         </div>
         <div class="pg-links">
+          <a href="https://ai-meeting-summarizerr.streamlit.app" target="_blank" rel="noopener" class="pg-link pg-link-live">Live demo ↗</a>
           <a href="https://github.com/gowtham2891/ai-meeting-summarizer" target="_blank" rel="noopener" class="pg-link">Code ↗</a>
         </div>
       </div>
       <div class="pg-card">
-        <div class="pg-idx">150 tests</div>
         <div class="pg-title">Telugu Voice Agent</div>
         <p class="pg-desc">A voice agent for how people actually speak — “repu meeting ni reschedule cheyyandi”. Marker-based detection tells romanised Telugu from English, so the reply comes back in the same mix.</p>
         <div class="pg-tags">
           <span class="ptag">Sarvam STT</span><span class="ptag">Bulbul TTS</span><span class="ptag">Codemix</span><span class="ptag">LLM</span>
         </div>
         <div class="pg-links">
+          <a href="https://telugu-voice-agent.streamlit.app" target="_blank" rel="noopener" class="pg-link pg-link-live">Live demo ↗</a>
           <a href="https://github.com/gowtham2891/telugu-voice-agent" target="_blank" rel="noopener" class="pg-link">Code ↗</a>
         </div>
       </div>
       <div class="pg-card">
-        <div class="pg-idx">130 tests</div>
         <div class="pg-title">Agentic Research Assistant</div>
         <p class="pg-desc">Planner, searcher, reader and synthesizer agents answer with citations that resolve. A finding citing a source id that doesn’t exist is dropped — a hallucinated citation is worse than a missing one.</p>
         <div class="pg-tags">
           <span class="ptag">Multi-Agent</span><span class="ptag">GPT-4o</span><span class="ptag">Tavily</span><span class="ptag">RAG</span>
         </div>
         <div class="pg-links">
+          <a href="https://agentic-research-assistantt.streamlit.app" target="_blank" rel="noopener" class="pg-link pg-link-live">Live demo ↗</a>
           <a href="https://github.com/gowtham2891/agentic-research-assistant" target="_blank" rel="noopener" class="pg-link">Code ↗</a>
         </div>
       </div>
       <div class="pg-card">
-        <div class="pg-idx">144 tests</div>
         <div class="pg-title">YouTube Channel Analyzer</div>
         <p class="pg-desc">Reads a channel’s uploads and transcripts to surface what works. Every number is computed in Python; Gemini is used only for the qualitative read, never for arithmetic.</p>
         <div class="pg-tags">
           <span class="ptag">Gemini SDK</span><span class="ptag">YouTube API</span><span class="ptag">Analytics</span>
         </div>
         <div class="pg-links">
+          <a href="https://youtube-channel-analyzerr.streamlit.app" target="_blank" rel="noopener" class="pg-link pg-link-live">Live demo ↗</a>
           <a href="https://github.com/gowtham2891/youtube-channel-analyzer" target="_blank" rel="noopener" class="pg-link">Code ↗</a>
         </div>
       </div>
