@@ -4,65 +4,66 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Ganesh Gowtham Dupati — AI Engineer</title>
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=JetBrains+Mono:wght@300;400;500;700&family=Figtree:wght@300;400;500;600&display=swap" rel="stylesheet">
+<meta name="description" content="AI Engineer building production-grade LLM pipelines, multi-agent systems and RAG applications. Founder of Shotvi — a Telugu-first AI video clipping SaaS with an agentic clip-selection pipeline.">
+<meta name="author" content="Ganesh Gowtham Dupati">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ganesh Gowtham Dupati — AI Engineer">
+<meta property="og:description" content="Production-grade LLM pipelines, multi-agent systems and RAG. Founder of Shotvi — a Telugu-first AI video clipping SaaS.">
+<meta property="og:url" content="https://gowtham2891.github.io/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0A0C12">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@300;400;500;700&family=Noto+Sans+Telugu:wght@400;600&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 :root{
-  --bg:#060608;
-  --bg2:#0C0C10;
-  --bg3:#12121A;
-  --surface:#16161E;
-  --surface2:#1E1E28;
-  --green:#00FF88;
-  --green-dim:#00CC6A;
-  --green-dark:#003D20;
-  --text:#E8E8F0;
-  --muted:#6E6E88;
-  --muted2:#4A4A60;
-  --border:#1E1E2A;
-  --border2:#2A2A3A;
+  /* Ground: blue-cast ink rather than pure black — video-suite dark, not terminal black */
+  --bg:#0A0C12;
+  --bg2:#101420;
+  --bg3:#161B2A;
+  --surface:#1B2233;
+  --surface2:#242D42;
+  /* Signal: marigold. Carries every accent, highlight and active state. */
+  --signal:#FFB324;
+  --signal-dim:#D18C0A;
+  --signal-dark:#3A2A05;
+  /* Verify: used ONLY for code-measured / confirmed states, never decoration */
+  --verify:#4ECDC4;
+  --reject:#FF7A66;
+  --text:#EFEDE7;
+  --muted:#828BA0;
+  --muted2:#5A6377;
+  --border:#1C2333;
+  --border2:#2B3448;
 }
 html{scroll-behavior:smooth}
 body{
   background:var(--bg);
   color:var(--text);
-  font-family:'Figtree',sans-serif;
+  font-family:'Instrument Sans',sans-serif;
   line-height:1.6;
   overflow-x:hidden;
 }
 
-/* CUSTOM CURSOR — only on interactive elements */
-#cursor{
-  position:fixed;width:10px;height:10px;
-  background:var(--green);border-radius:50%;
-  pointer-events:none;z-index:9999;
-  transform:translate(-50%,-50%);
-  opacity:0;
-  transition:opacity 0.15s ease,width 0.2s ease,height 0.2s ease;
-  mix-blend-mode:screen;
-}
-#cursor-ring{
-  position:fixed;width:36px;height:36px;
-  border:1px solid rgba(0,255,136,0.35);
-  border-radius:50%;
-  pointer-events:none;z-index:9998;
-  transform:translate(-50%,-50%);
-  opacity:0;
-  transition:opacity 0.15s ease,width 0.25s ease,height 0.25s ease,border-color 0.2s;
-}
-.cursor-hover #cursor{opacity:1;width:12px;height:12px}
-.cursor-hover #cursor-ring{opacity:1;width:44px;height:44px;border-color:rgba(0,255,136,0.55)}
 
 a{color:inherit;text-decoration:none}
+
+/* Keyboard users get a visible target; mouse users never see it. */
+:focus-visible{outline:2px solid var(--signal);outline-offset:3px;border-radius:2px}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:0.01ms!important;animation-iteration-count:1!important;
+    transition-duration:0.01ms!important;scroll-behavior:auto!important}
+  .reveal{opacity:1;transform:none}
+}
 
 /* ANIMATIONS */
 @keyframes fadeUp{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:translateY(0)}}
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
 @keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
-@keyframes scanline{0%{transform:translateY(-100%)}100%{transform:translateY(100vh)}}
 @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.5;transform:scale(0.92)}}
 @keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-@keyframes glow{0%,100%{text-shadow:0 0 20px rgba(0,255,136,0.4)}50%{text-shadow:0 0 40px rgba(0,255,136,0.8),0 0 80px rgba(0,255,136,0.3)}}
 @keyframes lineGrow{from{width:0}to{width:100%}}
 @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
 @keyframes termSlide{from{opacity:0;transform:translateX(-10px)}to{opacity:1;transform:translateX(0)}}
@@ -71,16 +72,13 @@ a{color:inherit;text-decoration:none}
 .reveal.on{opacity:1;transform:none}
 .d1{transition-delay:0.1s}.d2{transition-delay:0.2s}.d3{transition-delay:0.3s}.d4{transition-delay:0.4s}
 
-/* SCANLINE EFFECT */
-.scanline-wrap{position:fixed;inset:0;pointer-events:none;z-index:500;overflow:hidden;opacity:0.03}
-.scanline{position:absolute;left:0;right:0;height:2px;background:var(--green);animation:scanline 6s linear infinite}
 
 /* NAV */
 nav{
   position:fixed;top:0;left:0;right:0;z-index:200;
   padding:1.4rem 3rem;
   display:flex;justify-content:space-between;align-items:center;
-  background:rgba(6,6,8,0.85);
+  background:rgba(10,12,18,0.86);
   backdrop-filter:blur(16px);
   border-bottom:1px solid var(--border);
   animation:fadeIn 0.4s ease both;
@@ -88,14 +86,14 @@ nav{
 .nav-logo{
   font-family:'JetBrains Mono',monospace;
   font-size:0.78rem;
-  color:var(--green);
+  color:var(--signal);
   letter-spacing:0.06em;
   display:flex;align-items:center;gap:0.6rem;
 }
 .nav-logo::before{
   content:'';display:inline-block;
   width:8px;height:8px;border-radius:50%;
-  background:var(--green);
+  background:var(--signal);
   animation:pulse 2s ease-in-out infinite;
 }
 .nav-right{display:flex;align-items:center;gap:2.5rem;position:absolute;left:50%;transform:translateX(-50%)}
@@ -107,20 +105,20 @@ nav{
   transition:color 0.2s;
   text-transform:uppercase;
 }
-.nav-links a:hover{color:var(--green)}
+.nav-links a:hover{color:var(--signal)}
 .nav-hire{
   font-family:'JetBrains Mono',monospace;
   font-size:0.72rem;letter-spacing:0.1em;
   padding:0.5rem 1.2rem;
-  border:1px solid var(--green);
-  color:var(--green);
+  border:1px solid var(--signal);
+  color:var(--signal);
   text-transform:uppercase;
   transition:all 0.2s;
 }
-.nav-hire:hover{background:var(--green);color:var(--bg)}
+.nav-hire:hover{background:var(--signal);color:var(--bg)}
 
 /* HAMBURGER */
-.hamburger{display:none;flex-direction:column;gap:5px;cursor:none;z-index:300}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;z-index:300}
 .hamburger span{display:block;width:22px;height:1px;background:var(--text);transition:all 0.3s ease}
 .hamburger.open span:nth-child(1){transform:translateY(6px) rotate(45deg)}
 .hamburger.open span:nth-child(2){opacity:0}
@@ -135,14 +133,14 @@ nav{
 }
 .mobile-overlay.open{clip-path:inset(0)}
 .mobile-overlay a{
-  font-family:'Bebas Neue',sans-serif;
-  font-size:4rem;letter-spacing:0.04em;
+  font-family:'Syne',sans-serif;
+  font-size:2.2rem;letter-spacing:0.04em;
   color:var(--text);
   border-bottom:1px solid var(--border);
   padding:0.6rem 0;
   transition:color 0.2s;
 }
-.mobile-overlay a:hover{color:var(--green)}
+.mobile-overlay a:hover{color:var(--signal)}
 
 /* HERO */
 .hero{
@@ -158,8 +156,8 @@ nav{
   content:'';
   position:absolute;inset:0;
   background-image:
-    linear-gradient(rgba(0,255,136,0.03) 1px,transparent 1px),
-    linear-gradient(90deg,rgba(0,255,136,0.03) 1px,transparent 1px);
+    linear-gradient(rgba(255,179,36,0.03) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,179,36,0.03) 1px,transparent 1px);
   background-size:60px 60px;
   pointer-events:none;
 }
@@ -181,24 +179,22 @@ nav{
 .hero-tag{
   font-family:'JetBrains Mono',monospace;
   font-size:0.72rem;letter-spacing:0.2em;
-  color:var(--green);text-transform:uppercase;
+  color:var(--signal);text-transform:uppercase;
   margin-bottom:1.5rem;
   display:flex;align-items:center;gap:0.75rem;
   animation:fadeUp 0.6s ease 0.1s both;
 }
-.hero-tag span{display:inline-block;width:32px;height:1px;background:var(--green)}
+/* Only the leading rule, not every span in the eyebrow — the Telugu word is a span too. */
+.hero-tag > span:first-child{display:inline-block;width:32px;height:1px;background:var(--signal)}
 .hero-name{
-  font-family:'Bebas Neue',sans-serif;
-  font-size:clamp(5rem,12vw,11rem);
-  line-height:0.88;
-  letter-spacing:0.02em;
+  font-family:'Syne',sans-serif;
+  font-size:clamp(2.9rem,7.2vw,6.4rem);
+  line-height:0.92;
+  letter-spacing:-0.035em;
   margin-bottom:1.5rem;
   animation:fadeUp 0.7s ease 0.25s both;
 }
-.hero-name .accent{
-  color:var(--green);
-  animation:glow 3s ease-in-out infinite;
-}
+.hero-name .accent{color:var(--signal)}
 .hero-sub{
   font-size:1rem;font-weight:300;
   color:var(--muted);
@@ -215,15 +211,15 @@ nav{
 .btn-g{
   display:inline-flex;align-items:center;gap:0.5rem;
   padding:0.8rem 1.8rem;
-  background:var(--green);
+  background:var(--signal);
   color:var(--bg);
   font-family:'JetBrains Mono',monospace;
   font-size:0.75rem;font-weight:700;
   letter-spacing:0.08em;text-transform:uppercase;
-  border:1px solid var(--green);
-  transition:all 0.2s;cursor:none;
+  border:1px solid var(--signal);
+  transition:all 0.2s;cursor:pointer;
 }
-.btn-g:hover{background:transparent;color:var(--green)}
+.btn-g:hover{background:transparent;color:var(--signal)}
 .btn-o{
   display:inline-flex;align-items:center;gap:0.5rem;
   padding:0.8rem 1.8rem;
@@ -233,18 +229,18 @@ nav{
   font-size:0.75rem;font-weight:400;
   letter-spacing:0.08em;text-transform:uppercase;
   border:1px solid var(--border2);
-  transition:all 0.2s;cursor:none;
+  transition:all 0.2s;cursor:pointer;
 }
-.btn-o:hover{border-color:var(--green);color:var(--green)}
+.btn-o:hover{border-color:var(--signal);color:var(--signal)}
 .hero-stats{
   display:flex;gap:3rem;
   animation:fadeUp 0.7s ease 0.7s both;
 }
-.stat{border-left:2px solid var(--green);padding-left:1rem}
+.stat{border-left:2px solid var(--signal);padding-left:1rem}
 .stat-n{
-  font-family:'Bebas Neue',sans-serif;
-  font-size:2.4rem;letter-spacing:0.04em;
-  color:var(--green);line-height:1;display:block;
+  font-family:'Syne',sans-serif;
+  font-size:1.9rem;letter-spacing:0.04em;
+  color:var(--signal);line-height:1;display:block;
 }
 .stat-l{
   font-family:'JetBrains Mono',monospace;
@@ -267,7 +263,7 @@ nav{
 }
 .terminal::before{
   content:'';position:absolute;inset:0;
-  background:linear-gradient(180deg,rgba(0,255,136,0.02) 0%,transparent 100%);
+  background:linear-gradient(180deg,rgba(255,179,36,0.02) 0%,transparent 100%);
   pointer-events:none;
 }
 .t-bar{
@@ -286,12 +282,12 @@ nav{
 .t-live{
   margin-left:auto;
   font-family:'JetBrains Mono',monospace;
-  font-size:0.62rem;color:var(--green);
+  font-size:0.62rem;color:var(--signal);
   display:flex;align-items:center;gap:0.4rem;
 }
 .t-live::before{
   content:'';width:6px;height:6px;border-radius:50%;
-  background:var(--green);
+  background:var(--signal);
   animation:pulse 1.5s ease-in-out infinite;
 }
 .t-body{
@@ -306,18 +302,22 @@ nav{
   transition:opacity 0.25s ease,transform 0.25s ease;
 }
 .t-line.show{opacity:1;transform:none}
-.t-ps{color:var(--green);flex-shrink:0}
+.t-ps{color:var(--signal);flex-shrink:0}
 .t-cmd{color:var(--text)}
 .t-out{color:var(--muted);padding-left:1.1rem}
-.t-ok{color:var(--green)}
+.t-ok{color:var(--signal)}
 .t-hi{color:#FFD600}
 .t-dim{color:var(--muted2)}
-.t-cursor{display:inline-block;width:7px;height:13px;background:var(--green);vertical-align:middle;animation:blink 1s step-end infinite}
+.t-warn{color:#FF9F45}
+.t-cursor{display:inline-block;width:7px;height:13px;background:var(--signal);vertical-align:middle;animation:blink 1s step-end infinite}
 
 /* TICKER */
+/* Quiet band, not a slab: the hero name is where the marigold is spent. */
 .ticker{
-  background:var(--green);
-  padding:0.6rem 0;
+  background:var(--bg2);
+  border-top:1px solid var(--border2);
+  border-bottom:1px solid var(--border2);
+  padding:0.7rem 0;
   overflow:hidden;white-space:nowrap;
 }
 .ticker-track{display:inline-block;animation:marquee 30s linear infinite}
@@ -326,28 +326,28 @@ nav{
   font-family:'JetBrains Mono',monospace;
   font-size:0.7rem;letter-spacing:0.1em;
   text-transform:uppercase;
-  color:var(--bg);font-weight:700;
+  color:var(--muted);font-weight:500;
   margin-right:3rem;
 }
-.t-sep{color:rgba(0,0,0,0.3);margin-right:3rem}
+.t-sep{color:var(--signal);margin-right:3rem}
 
 /* SECTION */
 .wrap{max-width:1300px;margin:0 auto;padding:6rem 3rem}
 .s-label{
   font-family:'JetBrains Mono',monospace;
   font-size:0.68rem;letter-spacing:0.2em;
-  text-transform:uppercase;color:var(--green);
+  text-transform:uppercase;color:var(--signal);
   display:flex;align-items:center;gap:0.75rem;
   margin-bottom:1rem;
 }
 .s-label::after{content:'';flex:1;height:1px;background:var(--border2);max-width:100px}
 .s-title{
-  font-family:'Bebas Neue',sans-serif;
-  font-size:clamp(2.8rem,5vw,5rem);
+  font-family:'Syne',sans-serif;letter-spacing:-0.025em;
+  font-size:clamp(2rem,3.6vw,3.2rem);
   letter-spacing:0.03em;line-height:1;
   margin-bottom:3.5rem;
 }
-.s-title .g{color:var(--green)}
+.s-title .g{color:var(--signal)}
 
 /* SKILLS */
 .skills-grid{
@@ -366,7 +366,7 @@ nav{
 .sk-card::before{
   content:'';
   position:absolute;left:0;top:0;bottom:0;
-  width:2px;background:var(--green);
+  width:2px;background:var(--signal);
   transform:scaleY(0);transform-origin:bottom;
   transition:transform 0.3s ease;
 }
@@ -375,7 +375,7 @@ nav{
 .sk-cat{
   font-family:'JetBrains Mono',monospace;
   font-size:0.65rem;letter-spacing:0.15em;
-  text-transform:uppercase;color:var(--green);
+  text-transform:uppercase;color:var(--signal);
   margin-bottom:1rem;
 }
 .sk-items{
@@ -388,12 +388,12 @@ nav{
   color:var(--muted);
   transition:all 0.15s;
 }
-.sk-pill:hover{border-color:var(--green);color:var(--green)}
+.sk-pill:hover{border-color:var(--signal);color:var(--signal)}
 .sk-pill-hi{
   font-size:0.76rem;font-weight:500;
   padding:0.25rem 0.7rem;
-  border:1px solid var(--green);
-  color:var(--green);background:rgba(0,255,136,0.06);
+  border:1px solid var(--signal);
+  color:var(--signal);background:rgba(255,179,36,0.06);
 }
 
 /* EXPERIENCE */
@@ -409,7 +409,7 @@ nav{
 .exp-item::before{
   content:'';
   position:absolute;left:0;bottom:0;
-  height:1px;background:var(--green);
+  height:1px;background:var(--signal);
   width:0;transition:width 0.5s ease;
 }
 .exp-item:hover::before{width:100%}
@@ -423,19 +423,19 @@ nav{
   line-height:1.6;margin-bottom:1rem;
 }
 .exp-idx{
-  font-family:'Bebas Neue',sans-serif;
-  font-size:4rem;color:var(--border2);
+  font-family:'JetBrains Mono',monospace;
+  font-size:1.5rem;color:var(--border2);
   line-height:1;letter-spacing:0.04em;
 }
 .exp-role{
-  font-family:'Bebas Neue',sans-serif;
-  font-size:2.2rem;letter-spacing:0.04em;
+  font-family:'Syne',sans-serif;
+  font-size:1.5rem;letter-spacing:0.04em;
   line-height:1;margin-bottom:0.4rem;
 }
 .exp-co{
   font-family:'JetBrains Mono',monospace;
   font-size:0.7rem;letter-spacing:0.1em;
-  text-transform:uppercase;color:var(--green);
+  text-transform:uppercase;color:var(--signal);
   margin-bottom:1.5rem;
 }
 .exp-ul{list-style:none;display:flex;flex-direction:column;gap:0.6rem}
@@ -447,7 +447,7 @@ nav{
 .exp-ul li::before{
   content:'//';position:absolute;left:0;
   font-family:'JetBrains Mono',monospace;
-  font-size:0.6rem;color:var(--green);top:4px;
+  font-size:0.6rem;color:var(--signal);top:4px;
 }
 
 /* PROJECTS */
@@ -460,11 +460,11 @@ nav{
   overflow:hidden;
   transition:border-color 0.3s;
 }
-.proj-featured:hover{border-color:var(--green)}
+.proj-featured:hover{border-color:var(--signal)}
 .proj-featured::after{
   content:'';
   position:absolute;top:0;left:0;right:0;
-  height:2px;background:linear-gradient(90deg,var(--green),rgba(0,255,136,0));
+  height:2px;background:linear-gradient(90deg,var(--signal),rgba(255,179,36,0));
 }
 .pf-left{
   padding:3rem;
@@ -481,17 +481,17 @@ nav{
   font-family:'JetBrains Mono',monospace;
   font-size:0.62rem;letter-spacing:0.14em;
   text-transform:uppercase;
-  color:var(--bg);background:var(--green);
+  color:var(--bg);background:var(--signal);
   padding:0.22rem 0.7rem;
   margin-bottom:1rem;
 }
 .pf-name{
-  font-family:'Bebas Neue',sans-serif;
-  font-size:4.5rem;letter-spacing:0.04em;
+  font-family:'Syne',sans-serif;
+  font-size:clamp(2.4rem,4.5vw,3.4rem);letter-spacing:-0.02em;
   line-height:0.9;color:var(--text);
   margin-bottom:1rem;
 }
-.pf-name span{color:var(--green)}
+.pf-name span{color:var(--signal)}
 .pf-desc{
   font-size:0.88rem;color:var(--muted);
   line-height:1.75;font-weight:300;
@@ -506,27 +506,27 @@ nav{
   color:var(--muted2);
   transition:all 0.15s;
 }
-.pf-tag:hover{border-color:var(--green);color:var(--green)}
+.pf-tag:hover{border-color:var(--signal);color:var(--signal)}
 .pf-tag-g{
   font-family:'JetBrains Mono',monospace;
   font-size:0.62rem;letter-spacing:0.06em;
   padding:0.22rem 0.6rem;
-  border:1px solid var(--green);
-  color:var(--green);
-  background:rgba(0,255,136,0.06);
+  border:1px solid var(--signal);
+  color:var(--signal);
+  background:rgba(255,179,36,0.06);
 }
 .hl{
   border:1px solid var(--border2);
-  border-left:2px solid var(--green);
+  border-left:2px solid var(--signal);
   padding:1rem 1.25rem;
   background:var(--bg2);
   transition:border-color 0.2s;
 }
-.hl:hover{border-color:var(--green)}
+.hl:hover{border-color:var(--signal)}
 .hl-k{
   font-family:'JetBrains Mono',monospace;
   font-size:0.6rem;letter-spacing:0.14em;
-  text-transform:uppercase;color:var(--green);
+  text-transform:uppercase;color:var(--signal);
   margin-bottom:0.35rem;
 }
 .hl-v{
@@ -542,23 +542,24 @@ nav{
   background:var(--bg2);padding:2rem;
   transition:background 0.2s;
   position:relative;overflow:hidden;
+  display:flex;flex-direction:column;
 }
 .pg-card::before{
   content:'';position:absolute;
   bottom:0;left:0;right:0;height:1px;
-  background:var(--green);transform:scaleX(0);
+  background:var(--signal);transform:scaleX(0);
   transition:transform 0.3s ease;
 }
 .pg-card:hover{background:var(--bg3)}
 .pg-card:hover::before{transform:scaleX(1)}
 .pg-idx{
-  font-family:'Bebas Neue',sans-serif;
-  font-size:3.5rem;color:var(--border2);
+  font-family:'JetBrains Mono',monospace;
+  font-size:0.66rem;color:var(--verify);letter-spacing:0.08em;
   line-height:1;margin-bottom:0.75rem;
 }
 .pg-title{
-  font-family:'Bebas Neue',sans-serif;
-  font-size:1.5rem;letter-spacing:0.04em;
+  font-family:'Syne',sans-serif;
+  font-size:1.15rem;letter-spacing:0.04em;
   margin-bottom:0.5rem;
 }
 .pg-desc{
@@ -566,6 +567,31 @@ nav{
   line-height:1.65;font-weight:300;margin-bottom:1.25rem;
 }
 .pg-tags{display:flex;flex-wrap:wrap;gap:0.35rem}
+.pg-links{display:flex;gap:1rem;margin-top:auto;padding-top:1.25rem}
+.pg-link{
+  font-family:'JetBrains Mono',monospace;
+  font-size:0.68rem;letter-spacing:0.08em;
+  color:var(--signal);
+  border-bottom:1px solid transparent;
+  transition:border-color 0.2s;
+}
+.pg-link:hover{border-color:var(--signal)}
+
+/* CREDENTIALS */
+#credentials{border-top:1px solid var(--border)}
+.cred-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:3rem}
+.cred-item{border-left:1px solid var(--border2);padding-left:1.25rem}
+.cred-h{font-weight:500;font-size:0.95rem;margin-bottom:0.2rem}
+.cred-s{font-size:0.85rem;color:var(--muted);font-weight:300}
+.cred-m{
+  font-family:'JetBrains Mono',monospace;
+  font-size:0.68rem;color:var(--muted2);margin-top:0.4rem;letter-spacing:0.04em;
+}
+
+/* Telugu is set in its own face — it is the product's first language, not an ornament */
+.te{font-family:'Noto Sans Telugu','Instrument Sans',sans-serif;font-weight:400;
+  letter-spacing:normal;text-transform:none;font-size:1.05em}
+
 .ptag{
   font-family:'JetBrains Mono',monospace;
   font-size:0.6rem;letter-spacing:0.06em;
@@ -581,12 +607,12 @@ nav{
   gap:6rem;align-items:start;
 }
 .contact-big{
-  font-family:'Bebas Neue',sans-serif;
-  font-size:clamp(3.5rem,6vw,6.5rem);
+  font-family:'Syne',sans-serif;
+  font-size:clamp(2.4rem,4.4vw,4rem);
   line-height:0.9;letter-spacing:0.02em;
   margin-bottom:1.5rem;
 }
-.contact-big .g{color:var(--green)}
+.contact-big .g{color:var(--signal)}
 .contact-sub{
   font-size:0.95rem;color:var(--muted);
   line-height:1.8;font-weight:300;margin-bottom:2.5rem;
@@ -599,7 +625,7 @@ nav{
   transition:border-color 0.2s;
 }
 .c-row:first-child{border-top:1px solid var(--border)}
-.c-row:hover{border-color:var(--green)}
+.c-row:hover{border-color:var(--signal)}
 .c-k{
   font-family:'JetBrains Mono',monospace;
   font-size:0.65rem;letter-spacing:0.15em;
@@ -609,9 +635,9 @@ nav{
   font-size:0.88rem;font-weight:500;color:var(--text);
   transition:color 0.2s;
 }
-.c-row:hover .c-v{color:var(--green)}
+.c-row:hover .c-v{color:var(--signal)}
 .c-arrow{color:var(--muted);transition:color 0.2s,transform 0.2s}
-.c-row:hover .c-arrow{color:var(--green);transform:translateX(4px)}
+.c-row:hover .c-arrow{color:var(--signal);transform:translateX(4px)}
 
 /* FOOTER */
 footer{
@@ -626,7 +652,7 @@ footer{
   color:var(--muted2);
 }
 .f-r{
-  font-family:'Bebas Neue',sans-serif;
+  font-family:'Syne',sans-serif;
   font-size:1rem;letter-spacing:0.08em;
   color:var(--border2);
 }
@@ -647,18 +673,25 @@ footer{
   .pf-left{border-right:none;border-bottom:1px solid var(--border2)}
   .pf-name{font-size:3rem}
   .contact-wrap{grid-template-columns:1fr;gap:3rem}
+  .cred-grid{grid-template-columns:1fr;gap:2.25rem}
+  /* Undo the desktop centering, or the hamburger lands on top of the logo. */
+  .nav-right{position:static;transform:none;gap:0}
   footer{flex-direction:column;gap:0.75rem;text-align:center;padding:2rem 1.5rem}
+}
+
+@media(max-width:560px){
+  .skills-grid{grid-template-columns:1fr}
+  .hero-stats{gap:1.5rem}
+  .stat-n{font-size:1.5rem}
+  .stat-l{font-size:0.6rem}
+  .hero-tag{font-size:0.62rem;letter-spacing:0.12em;flex-wrap:wrap}
+  .pf-name{font-size:2.2rem}
+  .t-body{font-size:0.62rem}
+  .nav-logo-role{display:none}
 }
 </style>
 </head>
 <body>
-
-<!-- CURSOR -->
-<div id="cursor"></div>
-<div id="cursor-ring"></div>
-
-<!-- SCANLINE -->
-<div class="scanline-wrap"><div class="scanline"></div></div>
 
 <!-- MOBILE MENU -->
 <div class="mobile-overlay" id="mob">
@@ -671,7 +704,7 @@ footer{
 
 <!-- NAV -->
 <nav>
-  <div class="nav-logo">Ganesh Gowtham · GenAI Engineer</div>
+  <div class="nav-logo">Ganesh Gowtham<span class="nav-logo-role"> · GenAI Engineer</span></div>
   <div class="nav-right">
     <div class="nav-links">
       <a href="#about">About</a>
@@ -689,20 +722,22 @@ footer{
 <section class="hero" id="about">
   <div class="hero-inner">
     <div>
-      <div class="hero-tag"><span></span>GenAI Engineer</div>
+      <div class="hero-tag"><span></span>GenAI Engineer · <span class="te">తెలుగు</span>-first AI</div>
       <h1 class="hero-name">
         GANESH<br>
         <span class="accent">GOWTHAM</span><br>
         DUPATI
       </h1>
       <p class="hero-sub">
-        Building <strong>production-grade LLM pipelines</strong>, multi-agent systems & video automation tools.
-        Creator of <strong>ClipForge</strong> — a Gemini-powered clip engine for long-form Telugu content.
+        Building <strong>production-grade LLM pipelines</strong>, multi-agent systems, RAG applications
+        & automation workflows. Founder of <strong>Shotvi</strong> — a Telugu-first AI video clipping
+        SaaS built on an <strong>agentic clip-selection pipeline</strong>.
       </p>
       <div class="hero-stats">
         <div class="stat"><span class="stat-n">2+</span><span class="stat-l">Years in AI/ML</span></div>
-        <div class="stat"><span class="stat-n">5+</span><span class="stat-l">Projects Shipped</span></div>
-    </div>
+        <div class="stat"><span class="stat-n">4</span><span class="stat-l">Live AI Demos</span></div>
+        <div class="stat"><span class="stat-n">1</span><span class="stat-l">SaaS Shipped Solo</span></div>
+      </div>
     </div>
 
     <!-- TERMINAL -->
@@ -712,25 +747,25 @@ footer{
           <div class="t-dot t-dot-r"></div>
           <div class="t-dot t-dot-y"></div>
           <div class="t-dot t-dot-g"></div>
-          <span class="t-title">clipforge — run log</span>
+          <span class="t-title">shotvi — run log</span>
           <span class="t-live">LIVE</span>
         </div>
         <div class="t-body" id="tb">
-          <div class="t-line" id="tl0"><span class="t-ps">❯</span><span class="t-cmd">clipforge run video.mp4 --lang te</span></div>
-          <div class="t-line" id="tl1"><span class="t-out t-dim">Initializing ClipForge pipeline...</span></div>
+          <div class="t-line" id="tl0"><span class="t-ps">❯</span><span class="t-cmd">shotvi run podcast.mp4 --lang te</span></div>
+          <div class="t-line" id="tl1"><span class="t-out t-dim">Initializing Shotvi pipeline...</span></div>
           <div class="t-line" id="tl2"><span class="t-out"><span class="t-ok">✓</span> Audio extracted via ffmpeg</span></div>
-          <div class="t-line" id="tl3"><span class="t-out"><span class="t-ok">✓</span> Sarvam Saaras v3 — done</span></div>
+          <div class="t-line" id="tl3"><span class="t-out"><span class="t-ok">✓</span> Sarvam Saaras v3 — transcript ready</span></div>
           <div class="t-line" id="tl4"><span class="t-out"><span class="t-ok">✓</span> CTC forced alignment — 20ms</span></div>
           <div class="t-line" id="tl5"><span class="t-out"><span class="t-ok">✓</span> Gemini context cache created</span></div>
-          <div class="t-line" id="tl6"><span class="t-out t-dim">Running 4-agent pipeline...</span></div>
-          <div class="t-line" id="tl7"><span class="t-out"><span class="t-ok">✓</span> Agent 1: transcript analysis</span></div>
-          <div class="t-line" id="tl8"><span class="t-out"><span class="t-ok">✓</span> Agent 2: viral scoring</span></div>
-          <div class="t-line" id="tl9"><span class="t-out"><span class="t-ok">✓</span> Agent 3: clip selection — 4 clips</span></div>
-          <div class="t-line" id="tl10"><span class="t-out"><span class="t-ok">✓</span> Agent 4: quality validation</span></div>
-          <div class="t-line" id="tl11"><span class="t-out t-hi">→ clip_01.mp4  [38s]  score: 9.4 ★</span></div>
-          <div class="t-line" id="tl12"><span class="t-out t-hi">→ clip_02.mp4  [52s]  score: 8.9</span></div>
-          <div class="t-line" id="tl13"><span class="t-out t-hi">→ clip_03.mp4  [44s]  score: 8.6</span></div>
-          <div class="t-line" id="tl14"><span class="t-out t-hi">→ clip_04.mp4  [61s]  score: 8.1</span></div>
+          <div class="t-line" id="tl6"><span class="t-out t-dim">Routing content type — 2/5: interview</span></div>
+          <div class="t-line" id="tl7"><span class="t-out"><span class="t-ok">✓</span> 6 candidate clips proposed</span></div>
+          <div class="t-line" id="tl8"><span class="t-out t-warn">⟳ evaluator: clip_03 = 68s &gt; 60s limit</span></div>
+          <div class="t-line" id="tl9"><span class="t-out"><span class="t-ok">✓</span> optimizer: re-cut trim → 58s</span></div>
+          <div class="t-line" id="tl10"><span class="t-out t-warn">⟳ evaluator: clip_05 off-topic — dropped</span></div>
+          <div class="t-line" id="tl11"><span class="t-out"><span class="t-ok">✓</span> loop converged — 3 passes</span></div>
+          <div class="t-line" id="tl12"><span class="t-out t-hi">→ clip_01.mp4  [38s]  score: 9.4 ★</span></div>
+          <div class="t-line" id="tl13"><span class="t-out t-hi">→ clip_02.mp4  [52s]  score: 8.9</span></div>
+          <div class="t-line" id="tl14"><span class="t-out t-hi">→ clip_03.mp4  [58s]  score: 8.6</span></div>
           <div class="t-line" id="tl15"><span class="t-out"><span class="t-ok">✓</span> Done in 42.3s</span></div>
           <div class="t-line" id="tl16"><span class="t-ps">❯</span><span class="t-cursor"></span></div>
         </div>
@@ -743,13 +778,13 @@ footer{
 <div class="ticker">
   <div class="ticker-track">
     <span class="t-item">GenAI Engineer</span><span class="t-sep">◆</span>
-    <span class="t-item">ClipForge — Gemini Multi-Agent Pipeline</span><span class="t-sep">◆</span>
+    <span class="t-item">Shotvi — Agentic Video Clipping SaaS</span><span class="t-sep">◆</span>
     <span class="t-item">Telugu · Tenglish NLP</span><span class="t-sep">◆</span>
     <span class="t-item">RAG · Fine-Tuning · Agents</span><span class="t-sep">◆</span>
     <span class="t-item">Hyderabad, India</span><span class="t-sep">◆</span>
     <span class="t-item">Open to Work</span><span class="t-sep">◆</span>
     <span class="t-item">GenAI Engineer</span><span class="t-sep">◆</span>
-    <span class="t-item">ClipForge — Gemini Multi-Agent Pipeline</span><span class="t-sep">◆</span>
+    <span class="t-item">Shotvi — Agentic Video Clipping SaaS</span><span class="t-sep">◆</span>
     <span class="t-item">Telugu · Tenglish NLP</span><span class="t-sep">◆</span>
     <span class="t-item">RAG · Fine-Tuning · Agents</span><span class="t-sep">◆</span>
     <span class="t-item">Hyderabad, India</span><span class="t-sep">◆</span>
@@ -760,7 +795,7 @@ footer{
 <!-- SKILLS -->
 <section id="skills">
   <div class="wrap">
-    <div class="s-label reveal">02 / Skills</div>
+    <div class="s-label reveal">Stack</div>
     <h2 class="s-title reveal d1">Tech <span class="g">Stack</span></h2>
     <div class="skills-grid reveal d2">
       <div class="sk-card">
@@ -789,17 +824,21 @@ footer{
         <div class="sk-items">
           <span class="sk-pill-hi">Sarvam Saaras v3</span>
           <span class="sk-pill">CTC Alignment</span>
+          <span class="sk-pill">faster-whisper</span>
           <span class="sk-pill">ffmpeg</span>
           <span class="sk-pill">OpenCV</span>
           <span class="sk-pill">librosa</span>
         </div>
       </div>
       <div class="sk-card">
-        <div class="sk-cat">Automation</div>
+        <div class="sk-cat">Backend &amp; Automation</div>
         <div class="sk-items">
-          <span class="sk-pill">n8n</span>
+          <span class="sk-pill-hi">FastAPI</span>
+          <span class="sk-pill">Celery</span>
+          <span class="sk-pill">Redis</span>
+          <span class="sk-pill">REST APIs</span>
           <span class="sk-pill">WhatsApp Bot</span>
-          <span class="sk-pill">Workflow Design</span>
+          <span class="sk-pill">Workflow Automation</span>
         </div>
       </div>
       <div class="sk-card">
@@ -811,13 +850,15 @@ footer{
         </div>
       </div>
       <div class="sk-card">
-        <div class="sk-cat">Tooling</div>
+        <div class="sk-cat">Languages &amp; Tools</div>
         <div class="sk-items">
           <span class="sk-pill">Python</span>
           <span class="sk-pill">SQL</span>
+          <span class="sk-pill">Java</span>
+          <span class="sk-pill">MySQL</span>
+          <span class="sk-pill">React</span>
           <span class="sk-pill">Streamlit</span>
-          <span class="sk-pill">Gradio</span>
-          <span class="sk-pill">VS Code</span>
+          <span class="sk-pill">Jupyter</span>
         </div>
       </div>
     </div>
@@ -827,7 +868,7 @@ footer{
 <!-- EXPERIENCE -->
 <section id="experience" style="background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border)">
   <div class="wrap">
-    <div class="s-label reveal">03 / Experience</div>
+    <div class="s-label reveal">Experience</div>
     <h2 class="s-title reveal d1">Work <span class="g">History</span></h2>
     <div class="exp-list">
       <div class="exp-item reveal d1">
@@ -851,12 +892,13 @@ footer{
           <div class="exp-idx">02</div>
         </div>
         <div>
-          <div class="exp-role">AI / Video Engineer</div>
-          <div class="exp-co">ClipForge — Personal Project</div>
+          <div class="exp-role">Founder &amp; Solo Developer</div>
+          <div class="exp-co">Shotvi — Telugu-First AI Video Clipping SaaS</div>
           <ul class="exp-ul">
-            <li>Two-stage LLM pipeline processing long-form Telugu/code-mixed video with Gemini context caching</li>
-            <li>Multi-agent architecture: transcript analysis → viral scoring → clip selection → quality validation</li>
-            <li>Sarvam Saaras v3 + CTC forced alignment (MMS 300M) — ~20ms word-level timestamp accuracy</li>
+            <li>Architected an agentic clip-selection pipeline — content-type routing across five video structures feeding a bounded evaluator-optimizer loop that revises trim decisions against code-measured duration</li>
+            <li>Used Gemini context caching to control inference costs across the pipeline</li>
+            <li>Transcription via Sarvam Saaras v3 + CTC forced alignment (MMS 300M) — ~20ms word-level accuracy on Tenglish content</li>
+            <li>FastAPI backend with Celery/Redis async task queues orchestrating video processing at scale, serving a React frontend</li>
           </ul>
         </div>
       </div>
@@ -882,18 +924,22 @@ footer{
 <!-- PROJECTS -->
 <section id="projects">
   <div class="wrap">
-    <div class="s-label reveal">04 / Projects</div>
+    <div class="s-label reveal">Selected work</div>
     <h2 class="s-title reveal d1">Things I've <span class="g">Built</span></h2>
 
     <div class="proj-featured reveal d2">
       <div class="pf-left">
-        <div class="pf-badge">★ Flagship Project</div>
-        <div class="pf-name">CLIP<span>FORGE</span></div>
-        <p class="pf-desc">A production-grade AI pipeline that processes long-form Telugu/code-mixed YouTube videos and automatically selects the best short viral clips — using a two-stage LLM system with Gemini context caching, multi-agent architecture, and millisecond-accurate transcription.</p>
+        <div class="pf-badge">★ Flagship · Founder &amp; Solo Developer</div>
+        <div class="pf-name">SHOT<span>VI</span></div>
+        <p class="pf-desc">A Telugu-first AI video clipping SaaS. Long-form Telugu and Tenglish video goes in; publish-ready short clips come out — chosen by an <strong>agentic pipeline</strong> that routes on content type, then argues with itself until every clip actually holds up.</p>
         <div class="pf-stack">
+          <span class="pf-tag-g">Agentic Pipeline</span>
           <span class="pf-tag-g">Gemini SDK</span>
-          <span class="pf-tag-g">Multi-Agent</span>
           <span class="pf-tag">Python</span>
+          <span class="pf-tag">FastAPI</span>
+          <span class="pf-tag">Celery</span>
+          <span class="pf-tag">Redis</span>
+          <span class="pf-tag">React</span>
           <span class="pf-tag">Sarvam Saaras v3</span>
           <span class="pf-tag">CTC Alignment</span>
           <span class="pf-tag">OpenCV</span>
@@ -903,51 +949,99 @@ footer{
       </div>
       <div class="pf-right">
         <div class="hl">
-          <div class="hl-k">Architecture</div>
-          <div class="hl-v">4 specialized agents — transcript analysis, viral scoring, clip selection, quality validation — sharing a single Gemini context cache</div>
+          <div class="hl-k">Agentic Selection</div>
+          <div class="hl-v">Content-type routing across five video structures feeds a <strong>bounded evaluator-optimizer loop</strong>: the optimizer proposes trims, the evaluator checks them against code-measured duration, and the loop revises until the clip passes or the bound is hit</div>
+        </div>
+        <div class="hl">
+          <div class="hl-k">Why bounded</div>
+          <div class="hl-v">Duration is verified in code, not trusted from the model — so the loop terminates on a real measurement instead of the LLM's own opinion of its work</div>
         </div>
         <div class="hl">
           <div class="hl-k">Transcription</div>
-          <div class="hl-v">Sarvam Saaras v3 + CTC forced alignment (MMS 300M) for ~20ms word-level accuracy on Tenglish content</div>
+          <div class="hl-v">Sarvam Saaras v3 + CTC forced alignment (MMS 300M) for ~20ms word-level accuracy on Tenglish — precise enough to cut on word boundaries</div>
         </div>
         <div class="hl">
-          <div class="hl-k">Outcome</div>
-          <div class="hl-v">Eliminates sponsored segments, enforces clip length limits, makes real editorial decisions on long-form video</div>
+          <div class="hl-k">Scale &amp; Cost</div>
+          <div class="hl-v">FastAPI + Celery/Redis async queues orchestrate processing behind a React frontend; Gemini context caching keeps inference cost flat as the loop iterates</div>
         </div>
       </div>
     </div>
 
     <div class="proj-grid reveal d3">
       <div class="pg-card">
-        <div class="pg-idx">02</div>
+        <div class="pg-idx">146 tests</div>
         <div class="pg-title">AI Meeting Summarizer</div>
-        <p class="pg-desc">Agentic pipeline that transcribes meetings, extracts action items via LLM, and delivers summaries to WhatsApp/email via n8n.</p>
+        <p class="pg-desc">Transcribes a recording, extracts decisions and action items with owners and due dates, and delivers the summary to WhatsApp, email or disk. A failed channel never loses a summary that already succeeded.</p>
         <div class="pg-tags">
-          <span class="ptag">Sarvam Saaras</span><span class="ptag">LangChain</span><span class="ptag">n8n</span><span class="ptag">Agents</span>
+          <span class="ptag">Sarvam Saaras</span><span class="ptag">LangChain</span><span class="ptag">Twilio</span><span class="ptag">Agents</span>
+        </div>
+        <div class="pg-links">
+          <a href="https://github.com/gowtham2891/ai-meeting-summarizer" target="_blank" rel="noopener" class="pg-link">Code ↗</a>
         </div>
       </div>
       <div class="pg-card">
-        <div class="pg-idx">03</div>
-        <div class="pg-title">Voice AI Agent</div>
-        <p class="pg-desc">Real-time Telugu/English codemix voice agent — STT → LLM intent → TTS response, end-to-end.</p>
+        <div class="pg-idx">150 tests</div>
+        <div class="pg-title">Telugu Voice Agent</div>
+        <p class="pg-desc">A voice agent for how people actually speak — “repu meeting ni reschedule cheyyandi”. Marker-based detection tells romanised Telugu from English, so the reply comes back in the same mix.</p>
         <div class="pg-tags">
-          <span class="ptag">Sarvam STT</span><span class="ptag">LLM</span><span class="ptag">TTS</span><span class="ptag">Codemix</span>
+          <span class="ptag">Sarvam STT</span><span class="ptag">Bulbul TTS</span><span class="ptag">Codemix</span><span class="ptag">LLM</span>
+        </div>
+        <div class="pg-links">
+          <a href="https://github.com/gowtham2891/telugu-voice-agent" target="_blank" rel="noopener" class="pg-link">Code ↗</a>
         </div>
       </div>
       <div class="pg-card">
-        <div class="pg-idx">04</div>
+        <div class="pg-idx">130 tests</div>
         <div class="pg-title">Agentic Research Assistant</div>
-        <p class="pg-desc">Multi-agent system that searches, reads across sources, and delivers cited answers to complex queries.</p>
+        <p class="pg-desc">Planner, searcher, reader and synthesizer agents answer with citations that resolve. A finding citing a source id that doesn’t exist is dropped — a hallucinated citation is worse than a missing one.</p>
         <div class="pg-tags">
-          <span class="ptag">LangChain</span><span class="ptag">Multi-Agent</span><span class="ptag">GPT-4o</span>
+          <span class="ptag">Multi-Agent</span><span class="ptag">GPT-4o</span><span class="ptag">Tavily</span><span class="ptag">RAG</span>
+        </div>
+        <div class="pg-links">
+          <a href="https://github.com/gowtham2891/agentic-research-assistant" target="_blank" rel="noopener" class="pg-link">Code ↗</a>
         </div>
       </div>
       <div class="pg-card">
-        <div class="pg-idx">05</div>
+        <div class="pg-idx">144 tests</div>
         <div class="pg-title">YouTube Channel Analyzer</div>
-        <p class="pg-desc">Analyzes YouTube channel transcripts using Gemini to surface content patterns and top-performing topics.</p>
+        <p class="pg-desc">Reads a channel’s uploads and transcripts to surface what works. Every number is computed in Python; Gemini is used only for the qualitative read, never for arithmetic.</p>
         <div class="pg-tags">
-          <span class="ptag">Gemini SDK</span><span class="ptag">YouTube API</span><span class="ptag">Python</span>
+          <span class="ptag">Gemini SDK</span><span class="ptag">YouTube API</span><span class="ptag">Analytics</span>
+        </div>
+        <div class="pg-links">
+          <a href="https://github.com/gowtham2891/youtube-channel-analyzer" target="_blank" rel="noopener" class="pg-link">Code ↗</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CREDENTIALS -->
+<section id="credentials">
+  <div class="wrap">
+    <div class="cred-grid">
+      <div class="reveal">
+        <div class="s-label" style="margin-bottom:1.25rem">Education</div>
+        <div class="cred-item">
+          <div class="cred-h">B.Tech, Civil Engineering</div>
+          <div class="cred-s">Chaitanya Bharathi Institute of Technology (CBIT)</div>
+          <div class="cred-m">2019 — 2022 · CGPA 7.0 / 10</div>
+        </div>
+      </div>
+      <div class="reveal d1">
+        <div class="s-label" style="margin-bottom:1.25rem">Certifications</div>
+        <div class="cred-item">
+          <div class="cred-h">IABAC Certification</div>
+          <div class="cred-h">Data Science Certification</div>
+          <div class="cred-h">AI Engineer Certification</div>
+        </div>
+      </div>
+      <div class="reveal d2">
+        <div class="s-label" style="margin-bottom:1.25rem">Currently</div>
+        <div class="cred-item">
+          <div class="cred-h">Open to GenAI roles</div>
+          <div class="cred-s">Building Shotvi solo, shipping open-source AI tools</div>
+          <div class="cred-m">Hyderabad, India · Remote-friendly</div>
         </div>
       </div>
     </div>
@@ -959,7 +1053,7 @@ footer{
   <div class="wrap">
     <div class="contact-wrap">
       <div class="reveal">
-        <div class="s-label" style="margin-bottom:1.5rem">05 / Contact</div>
+        <div class="s-label" style="margin-bottom:1.5rem">Contact</div>
         <h2 class="contact-big">LET'S<br>BUILD<br><span class="g">TOGETHER.</span></h2>
         <p class="contact-sub">Open to GenAI/AI engineering roles, freelance projects, and collabs — especially anything involving agents, video pipelines, or Telugu language AI.</p>
         <a href="mailto:gowthamdupati28@gmail.com" class="btn-g">Send an email ↗</a>
@@ -996,18 +1090,6 @@ footer{
 </footer>
 
 <script>
-/* CURSOR */
-const cur=document.getElementById('cursor');
-const ring=document.getElementById('cursor-ring');
-let mx=0,my=0,rx=0,ry=0;
-document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px'});
-function animRing(){rx+=(mx-rx)*0.12;ry+=(my-ry)*0.12;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(animRing)}
-animRing();
-document.querySelectorAll('a,button,.hamburger,.sk-card,.pg-card,.proj-featured,.hl,.c-row').forEach(el=>{
-  el.addEventListener('mouseenter',()=>document.body.classList.add('cursor-hover'));
-  el.addEventListener('mouseleave',()=>document.body.classList.remove('cursor-hover'));
-});
-
 /* MOBILE MENU */
 let mob=false;
 function toggleMob(){mob=!mob;document.getElementById('mob').classList.toggle('open',mob);document.getElementById('hbg').classList.toggle('open',mob);document.body.style.overflow=mob?'hidden':'';}
